@@ -86,3 +86,7 @@ body {
   min-height: -webkit-fill-available;
   background-color: #0b0b0b;
 }
+
+:root {
+  --once-statusbar-height: env(safe-area-inset-top, 0px);
+}
