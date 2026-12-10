@@ -1,0 +1,25 @@
+{
+  "name": "OnceTalk",
+  "short_name": "OnceTalk",
+  "description": "OnceTalk 沉浸式聊天工作台",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0b",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "https://i.postimg.cc/1RC1Kd6V/27EA20DE-456C-4802-8F73-EA5533174E8E.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.postimg.cc/1RC1Kd6V/27EA20DE-456C-4802-8F73-EA5533174E8E.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
