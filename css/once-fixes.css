@@ -90,7 +90,3 @@ body {
 :root {
   --once-statusbar-height: env(safe-area-inset-top, 0px);
 }
-
-@media (display-mode: standalone) {
-  #app { height: 100vh !important; height: 100lvh !important; }
-}
