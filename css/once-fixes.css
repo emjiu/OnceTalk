@@ -1,0 +1,63 @@
+/* =========================================
+   OnceTalk · 壁纸与导航栏修复
+   这个文件必须最后加载（放在所有 css 之后）
+========================================= */
+
+/* ---------- 1. 桌面壁纸层 ----------
+   原因：global-polish.css 里有 `#desktop { background: transparent !important; }`，
+   壁纸原来直接写在 #desktop 的行内样式上，被这条 !important 覆盖 → 看起来"换不了壁纸"。
+   现在壁纸画在 #desktop 内部独立的第一层上，不再受该规则影响。
+*/
+#desktopWallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: transparent;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: translateZ(0);
+}
+
+/* ---------- 2. iOS 风格毛玻璃导航栏 ----------
+   --once-nav-alpha：0 = 完全透明，1 = 纯白不透明（默认 0.55 半透明毛玻璃）
+   --once-nav-blur ：模糊强度，越大越"磨砂"
+*/
+:root {
+  --once-nav-alpha: 0.55;
+  --once-nav-blur: 22px;
+}
+
+/* 页面容器透明，壁纸才能透到导航栏后面
+   （moments.css 后面把 .view / #wechatView / #myHomeView 都刷成了 #f5f5f5，
+    所以在最后加载的文件里再压一次） */
+.view,
+#wechatView,
+#myHomeView {
+  background: transparent !important;
+}
+
+/* 导航栏本体：半透明白 + 背景模糊 + 去掉分割线 */
+.view > .nav-bar,
+#wechatView > .nav-bar,
+#myHomeView .my-home-nav {
+  background: rgba(255, 255, 255, var(--once-nav-alpha)) !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: saturate(180%) blur(var(--once-nav-blur));
+  backdrop-filter: saturate(180%) blur(var(--once-nav-blur));
+}
+
+/* 内容区仍然保持实色，保证列表和文字可读 */
+#wechatView .tab-content {
+  background: #f5f5f5 !important;
+}
+
+/* 壁纸偏暗时也能看清标题和图标 */
+.view > .nav-bar .title,
+.view > .nav-bar .back-btn,
+.view > .nav-bar .action-btn,
+#myHomeView .my-home-nav .title {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+}
