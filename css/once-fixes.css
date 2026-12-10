@@ -1,0 +1,97 @@
+/* =========================================
+   OnceTalk · 壁纸修复 + iOS 底部安全区处理
+   必须最后加载
+========================================= */
+
+/* ---------- 1. 桌面壁纸层 ----------
+   global-polish.css 里有 `#desktop { background: transparent !important; }`，
+   壁纸原来写在 #desktop 行内样式上，被覆盖 → "换不了壁纸"。
+   现在画在 #desktop 内部的独立图层上。
+*/
+#desktopWallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: transparent;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: translateZ(0);
+}
+
+/* ---------- 2. 顶栏不受壁纸影响 ----------
+   导航栏保持原来不透明的白底，壁纸不会透上来，
+   换任何壁纸顶栏颜色都不变。
+*/
+.view > .nav-bar,
+#wechatView > .nav-bar {
+  background: rgba(255, 255, 255, .96) !important;
+  border-bottom: 1px solid var(--once-border, #e5e5e5) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 页面恢复实色底，避免壁纸从页面缝隙里透出来 */
+.view {
+  background: var(--once-page, #f5f5f5) !important;
+}
+#desktop {
+  background: transparent !important;   /* 桌面本身保持透明，露壁纸 */
+}
+
+/* ---------- 3. iOS 底部安全区 ----------
+   底部那条白，是页面视口下方（home indicator 安全区）露出的
+   body 背景。把 body 也铺上壁纸，这条区域就跟着壁纸走。
+   没设壁纸时用深色兜底，不再是刺眼的白条。
+*/
+html,
+body {
+  background-color: #111111;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  overscroll-behavior: none;
+}
+
+/* 底部滚动内容不被 home indicator 压住 */
+#wechatView .tab-content,
+.view:not(#desktop) .form-container {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---------- 4. 页面铺满到屏幕最底部 ----------
+   #app 原来写死 height:100dvh，iOS 上 dvh 会比整块屏幕短一截，
+   下面那条就露出 #app 自己的浅色底 → 看起来像白色导航条。
+   改用 100%，配合 position:fixed inset:0 铺到物理屏幕边缘。
+*/
+#app {
+  height: 100% !important;
+  min-height: -webkit-fill-available;
+}
+
+/* ---------- 5. iOS「添加到主屏幕」独立模式专项兜底 ----------
+   -webkit-fill-available 是 iOS 上 100% / 100vh 算错的经典修正；
+   html 背景会被浏览器画到整块画布上，能盖住底部安全区那条缝隙。
+   兜底色改成深色，没设壁纸时也不会白一块。
+*/
+html {
+  height: 100%;
+  height: -webkit-fill-available;
+  background-color: #0b0b0b !important;
+}
+
+body {
+  min-height: 100%;
+  min-height: -webkit-fill-available;
+  background-color: #0b0b0b;
+}
+
+/* ---------- 6. 状态栏高度自适应 ----------
+   状态栏改成 black（不透明）后，内容是从状态栏下方开始的，
+   env(safe-area-inset-top) 会变成 0。这时顶栏不该再多留 44px，
+   否则每个页面顶部会凭空多出一条空白。
+*/
+:root {
+  --once-statusbar-height: env(safe-area-inset-top, 0px);
+}
